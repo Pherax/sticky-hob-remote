@@ -31,9 +31,9 @@ struct State {
  bool on() const { return hob=="On" || hob=="Commanded on"; }
  bool heating_allowed(uint32_t now) const { return writable(now) && on(); }
  bool maintenance(uint32_t now) const { return maintenance_until && int32_t(maintenance_until-now)>0; }
- // Anything that still matters when walking away: hob on, a zone set, or residual heat.
+ // Anything that still matters when walking away: a zone set, or residual heat. A hob that is
+ // only switched on (no zone set) does not count: it would keep Wi-Fi on for hours.
  bool active() const {
-   if(on()) return true;
    for(int i=0;i<5;i++) if(levels[i]>0 || hot[i]=="Hot") return true;
    return false;
  }

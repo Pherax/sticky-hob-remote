@@ -113,7 +113,6 @@ template<class D> void draw_glance(D &d,esphome::display::BaseFont *small,esphom
  std::string text;
  if(!fresh) text="Hob status unknown";
  else if(int n=s.zones_on()) text=std::to_string(n)+(n==1?" zone on":" zones on");
- else if(s.on()) text="Hob on";
  else text="Residual heat";
  d.print(gx+180,gy+43,small,COLOR_OFF,TextAlign::CENTER_LEFT,text.c_str());
 }

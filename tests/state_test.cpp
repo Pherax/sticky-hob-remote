@@ -92,10 +92,11 @@ struct RequestChecks {
  }
 } request_checks;
 
-// Standby glance: active means on, a zone set, or residual heat.
+// Standby glance: active means a zone set or residual heat; a hob that is only on is not.
 struct ActiveChecks {
  ActiveChecks(){
-  sticky::State s; s.hob="Commanded off"; s.levels={0,0,0,0,0};
+  sticky::State s; s.hob="Commanded on"; s.levels={0,0,0,0,0};
+  assert(!s.active()); s.hob="Commanded off";
   assert(!s.active()); s.hot[3]="Hot"; assert(s.active()); s.hot[3]="Not hot";
   s.levels[1]=4; assert(s.active() && s.zones_on()==1);
   s.watching=true; s.received=true; s.online=true; s.received_at=5;
