@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.17.3 (23 December 2026) — no more flat battery when the hob is left on
+
+* The standby hob glance no longer keeps the Sticky awake just because the hob is switched on. It stays awake
+  only while a zone is set or still hot. Before, a hob left on with every zone at 0 (for example after a zone
+  stopped because the pan was taken off) kept Wi-Fi on until the battery was empty.
+* Works together with blixtsnabb-macs r5.3, which switches the hob off after 5 minutes with no zone set.
+
 ## v0.17.2 (15 November 2026) — hood icons
 
 * Extraction hood page: each button now has an icon for its function instead of the same fan everywhere:

@@ -689,7 +689,7 @@ script:
       - lambda: |-
           auto &s=sticky::ui;
           s.clock();
-          // Keep listening in standby while the hob was last seen on or hot.
+          // Keep listening in standby while a zone was last seen set or hot.
           s.watching=s.fresh(millis()) && s.active();
           sticky::standby_since=millis();
       - if:
